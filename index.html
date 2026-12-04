@@ -157,6 +157,219 @@
     .music{right:14px;bottom:16px;width:40px;height:40px}
     .hint{bottom:11vh;font-size:11px}
   }
+  /* ---------- 底部控制坞（场景 / 翻页 / 进度点） ---------- */
+  .dock{
+    position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(10px);
+    z-index:9;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+    gap:4px;padding:6px 9px;max-width:min(94vw,760px);border-radius:999px;
+    background:linear-gradient(180deg, rgba(74,16,52,.62), rgba(14,4,12,.70));
+    border:1px solid rgba(255,195,228,.28);
+    box-shadow:0 12px 34px rgba(6,0,12,.55), 0 0 26px rgba(255,110,185,.18), inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter:blur(14px) saturate(1.15);
+    -webkit-backdrop-filter:blur(14px) saturate(1.15);
+    opacity:0;pointer-events:none;
+    transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.3,1);
+  }
+  body.ready .dock{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);}
+  .dock button{
+    font-family:inherit;font-size:12px;letter-spacing:.14em;color:rgba(255,246,252,.90);
+    background:transparent;border:0;border-radius:999px;padding:7px 13px;cursor:pointer;
+    text-shadow:0 1px 4px rgba(0,0,0,.5);
+    transition:color .25s ease, background .25s ease, box-shadow .25s ease, transform .2s ease;
+    white-space:nowrap;-webkit-tap-highlight-color:transparent;
+  }
+  .dock button:hover{color:#fff;background:rgba(255,160,210,.26);transform:translateY(-1px);}
+  .dock button.on{
+    color:#2b0518;background:linear-gradient(180deg,#ffdcee,#ff9ecd);
+    box-shadow:0 4px 14px rgba(255,120,185,.5);text-shadow:none;
+  }
+  .dock .nav{width:30px;padding:7px 0;text-align:center;font-size:15px;line-height:1;}
+  .dock .sep{width:1px;height:18px;background:rgba(255,200,232,.42);margin:0 5px;}
+  .dots{display:flex;align-items:center;gap:5px;padding:0 2px;}
+  .dock .dot{
+    width:7px;height:7px;padding:0;border-radius:50%;border:0;background:rgba(255,215,235,.52);
+    font-size:0;line-height:0;transition:.3s ease;
+  }
+  .dock .dot:hover{background:rgba(255,228,242,.8);transform:scale(1.3);}
+  .dock .dot.on{background:#ffd0e8;box-shadow:0 0 10px rgba(255,150,205,.95);transform:scale(1.35);}
+
+  .tip{
+    position:absolute;left:50%;bottom:78px;transform:translateX(-50%);
+    width:max-content;max-width:92vw;padding:6px 14px;border-radius:999px;
+    background:rgba(10,2,12,.45);border:1px solid rgba(255,195,228,.16);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:11px;letter-spacing:.2em;color:rgba(255,232,245,.78);
+    white-space:nowrap;pointer-events:none;
+    opacity:0;transition:opacity 1s ease;
+  }
+  body.finale .tip{opacity:1;}
+  /* 给控制坞让位 */
+  .hint{bottom:16vh;}
+  .replay{bottom:14vh;}
+  /* 胶片栏展开时，其它浮层让位 */
+  body.stripOpen .hint{bottom:25vh;}
+  body.stripOpen .replay{bottom:246px;}
+  body.stripOpen .tip{opacity:0;}
+
+  /* ---------- 结尾照片放大查看 ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 50%, rgba(34,7,30,.70), rgba(4,1,8,.92));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;transition:opacity .42s ease;
+  }
+  .lightbox.show{opacity:1;pointer-events:auto;}
+  .lightbox img{
+    max-width:86vw;max-height:64vh;border-radius:14px;
+    border:1px solid rgba(255,205,232,.40);
+    background:#12041c;object-fit:contain;
+    box-shadow:0 30px 90px rgba(0,0,0,.62), 0 0 52px rgba(255,120,190,.22);
+    transform:scale(.93) translateY(10px);opacity:0;
+    transition:transform .5s cubic-bezier(.2,.8,.3,1), opacity .45s ease;
+  }
+  .lightbox.show img{transform:none;opacity:1;}
+  .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:46px;height:46px;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,195,228,.32);background:rgba(255,150,205,.12);
+    backdrop-filter:blur(8px);color:#ffe9f6;font-family:inherit;font-size:19px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .lb-btn:hover{background:rgba(255,160,210,.3);transform:translateY(-50%) scale(1.06);}
+  .lb-prev{left:3vw;} .lb-next{right:3vw;}
+  .lb-close{top:4vh;transform:none;width:42px;height:42px;right:4vw;left:auto;font-size:14px;}
+  .lb-close:hover{transform:scale(1.06);}
+  .lb-cap{
+    position:absolute;left:0;right:0;bottom:7vh;text-align:center;
+    font-size:12px;letter-spacing:.3em;color:rgba(255,228,243,.72);
+  }
+
+  @media (max-width:640px){
+    .dock{bottom:12px;gap:2px;padding:5px 7px;max-width:96vw;border-radius:22px;}
+    .dock button{font-size:11px;padding:6px 9px;letter-spacing:.08em;}
+    .dock .nav{width:26px;font-size:14px;}
+    .dock .sep{margin:0 3px;height:16px;}
+    .dots{gap:4px;}
+    .dock .dot{width:6px;height:6px;}
+    .tip{bottom:86px;font-size:10px;letter-spacing:.16em;}
+    .hint{bottom:15vh;}
+    .replay{bottom:13vh;}
+    .lb-prev{left:10px;} .lb-next{right:10px;}
+    .lb-close{top:3vh;right:12px;}
+    .lightbox img{max-width:92vw;max-height:58vh;border-radius:12px;}
+  }
+
+  /* ---------- 场景切换光幕 ---------- */
+  #scene{transition:transform .6s cubic-bezier(.2,.8,.3,1), filter .6s ease;}
+  .veil{
+    position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 52%, rgba(255,240,249,.90), rgba(255,172,221,.30) 42%, rgba(255,140,200,0) 74%);
+    transition:opacity .2s ease;
+  }
+  .veil.gold{background:radial-gradient(circle at 50% 52%, rgba(255,249,232,.90), rgba(255,214,160,.28) 42%, rgba(255,180,120,0) 74%);}
+  body.switching .veil{opacity:1;}
+  body.switching #scene{transform:scale(1.014);filter:blur(1.6px);}
+
+  /* ---------- 回忆字幕 ---------- */
+  .caption{
+    position:fixed;left:50%;bottom:96px;transform:translateX(-50%);
+    width:min(86vw,500px);text-align:center;pointer-events:none;z-index:7;
+    transition:bottom .55s ease;
+  }
+  body.stripOpen .caption{bottom:240px;}
+  .caption::before{
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:122%;height:190%;border-radius:50%;z-index:-1;pointer-events:none;
+    background:radial-gradient(50% 50% at 50% 52%, rgba(8,1,12,.58), rgba(8,1,12,.28) 55%, rgba(8,1,12,0) 78%);
+  }
+  .cap-in{opacity:0;transform:translateY(16px);transition:opacity .85s ease, transform .95s cubic-bezier(.2,.8,.3,1);}
+  .caption.show .cap-in{opacity:1;transform:none;}
+  .cap-title{
+    font-family:"Great Vibes","Noto Serif SC",cursive;
+    font-size:clamp(17px,2.05vw,25px);letter-spacing:.05em;color:#fff;
+    text-shadow:0 0 18px rgba(255,120,190,.7), 0 2px 12px rgba(0,0,0,.85);
+  }
+  .cap-date{margin-top:6px;font-size:10px;letter-spacing:.34em;color:rgba(255,226,244,.85);text-shadow:0 1px 8px rgba(0,0,0,.8);}
+  .cap-desc{margin-top:8px;font-size:11.5px;line-height:1.85;letter-spacing:.1em;color:rgba(255,244,251,.9);text-shadow:0 1px 10px rgba(0,0,0,.85);}
+  .cap-title:empty,.cap-date:empty,.cap-desc:empty{display:none;}
+
+  /* ---------- 胶片缩略图栏 ---------- */
+  .strip{
+    position:fixed;left:50%;bottom:74px;transform:translateX(-50%) translateY(8px) scale(.985);
+    z-index:8;width:min(92vw,660px);padding:8px 10px 8px;border-radius:18px;
+    background:linear-gradient(180deg, rgba(62,15,48,.66), rgba(12,3,10,.74));
+    border:1px solid rgba(255,195,228,.24);
+    box-shadow:0 16px 40px rgba(4,0,8,.5), 0 0 24px rgba(255,110,185,.12), inset 0 1px 0 rgba(255,255,255,.14);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    opacity:0;pointer-events:none;
+    transition:opacity .45s ease, transform .55s cubic-bezier(.2,.8,.3,1);
+  }
+  body.stripOpen .strip{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1);}
+  .strip-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 7px;}
+  .strip-title{font-size:10px;letter-spacing:.3em;color:rgba(255,222,240,.62);}
+  .strip-count{font-size:9.5px;letter-spacing:.2em;color:rgba(255,200,230,.45);}
+  .strip-track{
+    display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
+    padding:2px 2px 4px;scroll-behavior:smooth;
+    scrollbar-width:thin;scrollbar-color:rgba(255,160,210,.4) transparent;
+  }
+  .strip-track::-webkit-scrollbar{height:4px;}
+  .strip-track::-webkit-scrollbar-track{background:transparent;}
+  .strip-track::-webkit-scrollbar-thumb{background:rgba(255,160,210,.38);border-radius:2px;}
+  .thumb{
+    position:relative;flex:0 0 auto;width:56px;height:74px;border-radius:8px;overflow:hidden;
+    border:1px solid rgba(255,205,232,.26);background:#1a0722;cursor:pointer;opacity:.7;
+    transition:transform .32s ease, border-color .32s ease, box-shadow .32s ease, opacity .32s ease;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;}
+  .thumb:hover{transform:translateY(-3px) scale(1.04);opacity:1;border-color:rgba(255,190,225,.62);}
+  .thumb.on{
+    opacity:1;border-color:#ff9ecd;
+    box-shadow:0 0 0 1px rgba(255,158,205,.85), 0 0 18px rgba(255,120,185,.72);
+    transform:translateY(-2px) scale(1.05);
+  }
+  .thumb.on::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 14px rgba(255,140,200,.5);}
+
+  /* ---------- 粒子层 ---------- */
+  #fx{position:fixed;inset:0;z-index:24;pointer-events:none;overflow:hidden;}
+  .fx-p{position:absolute;top:0;left:0;will-change:transform,opacity;pointer-events:none;}
+  .fx-star{background:radial-gradient(circle, #fff 0%, rgba(255,214,240,.92) 36%, rgba(255,150,205,0) 72%);border-radius:50%;}
+  .fx-dot{background:radial-gradient(circle, rgba(255,247,219,1) 0%, rgba(255,214,150,.78) 40%, rgba(255,180,120,0) 74%);border-radius:50%;}
+  .fx-glyph{font-family:inherit;line-height:1;text-shadow:0 0 12px rgba(255,120,185,.85);}
+
+  /* ---------- 大图信息 / 缩放 ---------- */
+  .lightbox img{touch-action:none;cursor:zoom-in;}
+  .lightbox img.zoomed{cursor:grab;}
+  .lightbox img.dragging{transition:none;cursor:grabbing;}
+  .lb-info{
+    position:absolute;left:0;right:0;bottom:9vh;padding:0 8vw;
+    text-align:center;pointer-events:none;
+  }
+  .lb-title{
+    font-family:"Great Vibes","Noto Serif SC",cursive;
+    font-size:clamp(16px,1.95vw,23px);color:#fff3fa;letter-spacing:.05em;
+    text-shadow:0 0 18px rgba(255,120,190,.6), 0 2px 10px rgba(0,0,0,.5);
+  }
+  .lb-meta{margin-top:5px;font-size:9.5px;letter-spacing:.32em;color:rgba(255,214,238,.58);}
+  .lb-desc{
+    margin-top:7px;max-width:520px;margin-left:auto;margin-right:auto;
+    font-size:11.5px;line-height:1.9;letter-spacing:.1em;color:rgba(255,236,247,.75);
+  }
+  .lb-title:empty,.lb-meta:empty,.lb-desc:empty{display:none;}
+  .lightbox .lb-cap{bottom:4.4vh;}
+  .lb-hint{position:absolute;left:0;right:0;bottom:1.8vh;text-align:center;font-size:9.5px;letter-spacing:.22em;color:rgba(255,214,238,.3);}
+
+  @media (max-width:640px){
+    .strip{bottom:62px;width:94vw;border-radius:16px;padding:6px 8px;}
+    .thumb{width:48px;height:64px;border-radius:7px;}
+    .caption{bottom:88px;width:88vw;}
+    body.stripOpen .caption{bottom:196px;}
+    .cap-desc{font-size:11px;}
+    .lb-info{bottom:12vh;padding:0 6vw;}
+    .lb-hint{display:none;}
+    .lightbox .lb-cap{bottom:6vh;}
+  }
 </style>
 </head>
 <body class="idle">
@@ -179,7 +392,55 @@
   </div>
 
   <div class="replay" id="replay">再看一次</div>
+
+  <div class="tip">轻点照片可放大 · ← → 切换 · 空格暂停 · R 重播</div>
 </div>
+
+<div class="caption" id="caption">
+  <div class="cap-in">
+    <div class="cap-title"></div>
+    <div class="cap-date"></div>
+    <div class="cap-desc"></div>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <button class="tab on" type="button" data-scene="idle" title="回到开场（1）">开场</button>
+  <button class="tab" type="button" data-scene="fly" title="从头看一遍照片（2）">照片之旅</button>
+  <button class="tab" type="button" data-scene="finale" title="直接跳到结尾（3）">结尾</button>
+  <span class="sep"></span>
+  <button class="nav" id="prevBtn" type="button" title="上一张（←）">‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav" id="nextBtn" type="button" title="下一张（→）">›</button>
+  <span class="sep"></span>
+  <button class="tab" id="stripBtn" type="button" title="照片胶片（T）">胶片</button>
+  <button class="nav" id="pauseBtn" type="button" title="暂停 / 继续（空格）">❚❚</button>
+</div>
+
+<section class="strip" id="strip">
+  <div class="strip-head">
+    <span class="strip-title">照片胶片</span>
+    <span class="strip-count" id="stripCount"></span>
+  </div>
+  <div class="strip-track" id="stripTrack"></div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-close" id="lbClose" type="button" title="关闭（Esc）">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" title="上一张（←）">‹</button>
+  <img id="lbImg" alt="照片" />
+  <button class="lb-btn lb-next" id="lbNext" type="button" title="下一张（→）">›</button>
+  <div class="lb-info">
+    <div class="lb-title" id="lbTitle"></div>
+    <div class="lb-meta" id="lbMeta"></div>
+    <div class="lb-desc" id="lbDesc"></div>
+  </div>
+  <div class="lb-cap" id="lbCap"></div>
+  <div class="lb-hint">滚轮 / 双击放大 · 拖拽查看 · Esc 关闭</div>
+</div>
+
+<div class="veil" id="veil"></div>
+<div id="fx"></div>
 
 <div class="flash" id="flash"></div>
 
@@ -759,8 +1020,10 @@ Promise.all(PHOTO_SRC.map(loadImage)).then(imgs => {
     mesh.visible = false;
 
     const dummy = new THREE.Object3D();
+    mesh.userData.idx = i;                 // 供点击拾取用
     cards.push({
       mesh, glow, mat,
+      src: img.src,                        // 原图（放大查看用）
       basePos: mesh.position.clone(),
       baseQuat: mesh.quaternion.clone(),
       style: STYLE_ORDER[i % STYLE_ORDER.length],
@@ -805,6 +1068,7 @@ function startFly(){
   cards.forEach(c => { c.p = 0; c.mesh.visible = false; });
   flyStartPos.copy(camera.position);
   flyStartLook.copy(lookTarget);
+  setPaused(false);   // 任何一次重新播放都从播放态开始
   playMusic();
 }
 
@@ -930,7 +1194,10 @@ function updateCards(dt){
 
     const portraitK = camera.aspect < 0.9 ? (mode === 'fly' ? 0.72 : 0.86) : 1;
     const breathe = (1 + (mode === 'fly' ? 0.012 : 0.02) * Math.sin(state.t*1.05 + c.phase)) * portraitK;
-    c.mesh.scale.set(st.sx*breathe, st.sy*breathe, 1);
+    // 悬停轻微放大
+    const hoverTarget = (hoverIdx === i && !lbOpen) ? 1.06 : 1;
+    c.hoverK = c.hoverK === undefined ? 1 : c.hoverK + (hoverTarget - c.hoverK) * (paused ? 0.14 : Math.min(1, dt*9));
+    c.mesh.scale.set(st.sx*breathe*c.hoverK, st.sy*breathe*c.hoverK, 1);
 
     posTmp.copy(c.basePos);
     posTmp.x += st.dx;
@@ -961,7 +1228,7 @@ function updateCards(dt){
     const targetA = Math.min(1, st.a);
     const rate = mode === 'fly' ? 10 : 5;
     c.mat.opacity += (targetA - c.mat.opacity) * Math.min(1, dt*rate);
-    c.glow.material.opacity = 0.34 * c.mat.opacity;
+    c.glow.material.opacity = (0.34 + (c.hoverK - 1) * 2.6) * c.mat.opacity;
   });
 }
 
@@ -981,10 +1248,13 @@ function updateTreeOpacity(dt){
 
 const clock = new THREE.Clock();
 let prevT = 0;
+let paused = false;
+let hoverIdx = -1;      // 鼠标悬停的照片序号（-1 表示没有）
 
 function animate(){
   requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const raw = Math.min(clock.getDelta(), 0.05);
+  const dt = paused ? 0 : raw;   // 暂停时冻结时间轴，画面仍持续渲染
   state.t += dt;
   uTime.value = state.t;
 
@@ -1115,7 +1385,562 @@ musicBtn.addEventListener('click', (e) => {
     box.appendChild(o);
   }
 })();
+
+/* ============================================================
+   9. 场景导航 / 翻页 / 快捷键 / 结尾放大（纯前端，无后端）
+   ============================================================ */
+const dockEl    = document.getElementById('dock');
+const dotsEl    = document.getElementById('dots');
+const pauseBtn  = document.getElementById('pauseBtn');
+const sceneTabs = Array.prototype.slice.call(dockEl.querySelectorAll('.tab'));
+const lbEl      = document.getElementById('lightbox');
+const lbImg     = document.getElementById('lbImg');
+const lbCap     = document.getElementById('lbCap');
+
+let lbOpen = false, lbIndex = -1, pausedBeforeLb = false;
+
+/* 图片加载完成后让控制坞浮现（轮询一次即可，避免依赖异步时序） */
+(function waitReady(){
+  if(assetsReady){
+    document.body.classList.add('ready');
+    applyHash();
+    return;
+  }
+  setTimeout(waitReady, 180);
+})();
+
+/* 静态深链：index.html#finale / #fly / #p5 可直接跳到指定画面 */
+function applyHash(){
+  const h = (location.hash || '').replace('#', '');
+  if(h === 'finale') goScene('finale');
+  else if(h === 'fly') goScene('fly');
+  else {
+    const m = /^p(\d+)$/.exec(h);
+    if(m) jumpToPhoto(parseInt(m[1], 10) - 1);
+  }
+}
+window.addEventListener('hashchange', () => { if(assetsReady) applyHash(); });
+function setHash(h){
+  try{ history.replaceState(null, '', h ? '#' + h : location.pathname); }catch(e){}
+}
+
+/* ---- 进度点：每张照片一个圆点，点击直接跳过去 ---- */
+const dotEls = [];
+for(let i=0;i<N;i++){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'dot';
+  b.title = '第 ' + (i+1) + ' 张';
+  b.addEventListener('click', (e) => { e.stopPropagation(); jumpToPhoto(i); });
+  dotsEl.appendChild(b);
+  dotEls.push(b);
+}
+
+/* ---- 当前照片序号：飞行中按时间轴推算 ---- */
+function currentPhoto(){
+  if(!cards.length) return -1;
+  if(mode === 'fly') return Math.max(0, Math.min(N-1, Math.round((modeT - T_FIRST) / STEP_T)));
+  return lbOpen ? lbIndex : -1;
+}
+
+function setPaused(v){
+  paused = !!v;
+  pauseBtn.textContent = paused ? '▶' : '❚❚';
+  pauseBtn.classList.toggle('on', paused);
+}
+function togglePause(){
+  if(mode === 'idle'){ startFly(); return; }   // 开场时点「暂停」= 开始播放
+  setPaused(!paused);
+}
+
+/* ---- 跳到第 i 张照片（带柔和转场） ---- */
+function jumpToPhoto(i){
+  if(lbOpen){ showPhoto(i); return; }
+  if(switching || !assetsReady || !cards.length) return;
+  i = Math.max(0, Math.min(N-1, i));
+  if(mode === 'fly' && currentPhoto() === i) return;   // 已经在看这张，忽略重复触发
+  softSwitch(() => applyJump(i), 'gold');
+}
+
+function applyJump(i){
+  if(mode !== 'fly') startFly();
+  modeT = Math.max(0, T_FIRST + i*STEP_T - 0.32);   // 留一点入场动画
+  cards.forEach(c => { c.mat.opacity = 0; });
+  setPaused(false);
+  setHash('p' + (i+1));
+  syncDock();
+  driftSparkles(7);
+}
+
+/* ---- 场景跳转：开场 / 照片之旅 / 结尾（带柔和过渡） ---- */
+function goScene(name){
+  if(switching || !assetsReady || !cards.length) return;
+  if(mode === name && name !== 'fly') return;      // 同一场景重复点击直接忽略（照片之旅可重播）
+  softSwitch(() => applyScene(name), name === 'finale' ? 'gold' : '');
+}
+
+function applyScene(name){
+  if(name === 'idle'){
+    resetShow();
+  }else if(name === 'fly'){
+    startFly();
+    modeT = 0;
+  }else if(name === 'finale'){
+    startFly();
+    modeT = FLY_END + 0.02;          // 直接推进到结尾
+  }
+  setPaused(false);
+  setHash(name === 'idle' ? '' : name);
+  syncDock();
+}
+
+/* ---- 控制坞状态同步 ---- */
+function syncDock(){
+  sceneTabs.forEach(b => b.classList.toggle('on', b.dataset.scene === mode));
+  const idx = currentPhoto();
+  dotEls.forEach((d, i) => d.classList.toggle('on', mode !== 'idle' && i === idx));
+  if(idx !== lastStripIdx){ lastStripIdx = idx; markThumb(idx); }
+  updateCaption();
+}
+
+/* ---- 结尾大图 / 沉浸式查看 ---- */
+function showPhoto(i){
+  if(!cards.length) return;
+  i = ((i % N) + N) % N;
+  if(!lbOpen) pausedBeforeLb = paused;
+  lbOpen = true; lbIndex = i;
+  lbImg.src = cards[i].src;
+  lbImg.alt = '照片 ' + (i+1);
+  lbCap.textContent = (i+1) + ' / ' + N;
+  lbEl.classList.add('show');
+  resetZoom();
+  applyMemoryToLightbox(i);
+  markThumb(i, true);
+  setPaused(true);
+}
+function hidePhoto(){
+  if(!lbOpen) return;
+  lbOpen = false; lbIndex = -1;
+  lbEl.classList.remove('show');
+  setTimeout(() => { if(!lbOpen) lbImg.removeAttribute('src'); }, 460);
+  setPaused(pausedBeforeLb);
+}
+
+/* ---- 按钮事件 ---- */
+sceneTabs.forEach(b => b.addEventListener('click', (e) => {
+  e.stopPropagation(); goScene(b.dataset.scene);
+}));
+document.getElementById('prevBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const i = currentPhoto();
+  jumpToPhoto(i < 0 ? 0 : i - 1);
+});
+document.getElementById('nextBtn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const i = currentPhoto();
+  jumpToPhoto(i < 0 ? 0 : i + 1);
+});
+pauseBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePause(); });
+document.getElementById('lbClose').addEventListener('click', (e) => { e.stopPropagation(); hidePhoto(); });
+document.getElementById('lbPrev').addEventListener('click', (e) => { e.stopPropagation(); showPhoto(lbIndex - 1); });
+document.getElementById('lbNext').addEventListener('click', (e) => { e.stopPropagation(); showPhoto(lbIndex + 1); });
+lbEl.addEventListener('click', (e) => { if(e.target === lbEl) hidePhoto(); });
+
+/* ---- 点照片看大图（飞行 / 结尾都可） ---- */
+const picker = new THREE.Raycaster();
+const pickNdc = new THREE.Vector2();
+let downPt = null;
+canvas.addEventListener('pointerdown', (e) => { downPt = { x:e.clientX, y:e.clientY }; });
+canvas.addEventListener('pointerup', (e) => {
+  if(!downPt) return;
+  const moved = Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y);
+  downPt = null;
+  if(moved > 8 || mode === 'idle' || lbOpen || !cards.length) return;
+  pickNdc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  picker.setFromCamera(pickNdc, camera);
+  const vis = cards.filter(c => c.mesh.visible).map(c => c.mesh);
+  const hit = picker.intersectObjects(vis, false)[0];
+  if(hit && hit.object.userData.idx !== undefined){
+    burstSparkle(e.clientX, e.clientY, 14);   // 星光扩散
+    showPhoto(hit.object.userData.idx);
+  }else if(mode === 'fly' && modeT > 1.2){
+    togglePause();          // 空白处轻点 = 暂停 / 继续
+  }
+});
+
+/* ---- 键盘快捷键 ---- */
+window.addEventListener('keydown', (e) => {
+  const k = e.key;
+  if(k === 'Escape'){ if(lbOpen) hidePhoto(); return; }
+  if(lbOpen){
+    if(k === 'ArrowLeft'){ e.preventDefault(); showPhoto(lbIndex - 1); }
+    else if(k === 'ArrowRight'){ e.preventDefault(); showPhoto(lbIndex + 1); }
+    return;
+  }
+  const cur = currentPhoto();
+  if(k === 'ArrowLeft'){ e.preventDefault(); jumpToPhoto(cur < 0 ? 0 : cur - 1); }
+  else if(k === 'ArrowRight'){ e.preventDefault(); jumpToPhoto(cur < 0 ? 0 : cur + 1); }
+  else if(k === ' ' || k === 'Spacebar'){ e.preventDefault(); togglePause(); }
+  else if(k === 'r' || k === 'R'){ hidePhoto(); resetShow(); setTimeout(startFly, 320); }
+  else if(k === 'm' || k === 'M'){ musicBtn.click(); }
+  else if(k === '1'){ goScene('idle'); }
+  else if(k === '2'){ goScene('fly'); }
+  else if(k === '3'){ goScene('finale'); }
+});
+
+/* 定期同步控制坞 / 字幕 / 胶片栏高亮，不额外占用渲染循环 */
+setInterval(syncDock, 140);
+
+/* ============================================================
+   10. 体验层：场景过渡 / 胶片栏 / 回忆字幕 / 星光粒子 / 大图缩放
+   ============================================================ */
+const veilEl     = document.getElementById('veil');
+const fxLayer    = document.getElementById('fx');
+const capEl      = document.getElementById('caption');
+const capTitle   = capEl.querySelector('.cap-title');
+const capDate    = capEl.querySelector('.cap-date');
+const capDesc    = capEl.querySelector('.cap-desc');
+const stripEl    = document.getElementById('strip');
+const stripBtn   = document.getElementById('stripBtn');
+const stripTrack = document.getElementById('stripTrack');
+const stripCount = document.getElementById('stripCount');
+const lbTitleEl  = document.getElementById('lbTitle');
+const lbMetaEl   = document.getElementById('lbMeta');
+const lbDescEl   = document.getElementById('lbDesc');
+
+/* ---- 回忆文字：按 PHOTO_SRC 顺序一一对应，字段留空则不显示 ---- */
+const MEMORIES = [
+  { title:'圣诞小鹿', date:'', desc:'满是稚嫩与青涩。' },
+  { title:'可爱小狗',     date:'', desc:'可爱迷人的黄色小狗狗。' },
+  { title:'软萌白甜',   date:'', desc:'光落在你身上，我记住了这一幕。' },
+  { title:'冬日快乐',   date:'', desc:'普通的日子，也值得被认真记住。' },
+  { title:'草莓小蛋糕',       date:'', desc:'简直就是草莓蛋糕本糕。' },
+  { title:'御姐时刻',   date:'', desc:'暖暖的阳光，高冷的你。' },
+  { title:'不愧是我',     date:'', desc:'摄影师的得意之作。' },
+  { title:'清冷', date:'', desc:'慢慢来，我们还有很久。' },
+  { title:'大漠之美',     date:'', desc:'黄沙漫野，落日为衬。' },
+  { title:'一起走过的路',     date:'', desc:'有你在的地方，就是归途。' },
+  { title:'甜蜜的我们',       date:'', desc:'是我们故事的一小段。' }
+];
+
+/* ---- 场景 / 照片切换：光幕 + 轻微缩放 + 淡入淡出 ---- */
+let switching = false;
+
+function softSwitch(fn, tone){
+  if(switching) return;
+  switching = true;
+  veilEl.classList.toggle('gold', tone === 'gold');
+  document.body.classList.add('switching');
+  setTimeout(() => {
+    fn();
+    setTimeout(() => {
+      document.body.classList.remove('switching');
+      veilEl.classList.remove('gold');
+      switching = false;
+    }, 260);
+  }, 150);
+}
+
+/* ---- 胶片缩略图栏 ---- */
+let lastStripIdx = -2;
+const thumbEls = [];
+
+(function buildStrip(){
+  PHOTO_SRC.forEach((src, i) => {
+    const d = document.createElement('div');
+    d.className = 'thumb';
+    d.title = '第 ' + (i+1) + ' 张';
+    const im = document.createElement('img');
+    im.src = src;
+    im.alt = '缩略图 ' + (i+1);
+    im.decoding = 'async';
+    d.appendChild(im);
+    d.addEventListener('click', (e) => { e.stopPropagation(); jumpToPhoto(i); });
+    stripTrack.appendChild(d);
+    thumbEls.push(d);
+  });
+  if(stripCount) stripCount.textContent = PHOTO_SRC.length + ' PHOTOS';
+})();
+
+function markThumb(i, scroll){
+  thumbEls.forEach((d, k) => d.classList.toggle('on', k === i));
+  if(i >= 0) ensureThumbVisible(i);
+}
+function ensureThumbVisible(i){
+  const el = thumbEls[i];
+  if(!el || !document.body.classList.contains('stripOpen')) return;
+  const left = el.offsetLeft - stripTrack.clientWidth / 2 + el.offsetWidth / 2;
+  stripTrack.scrollTo({ left: Math.max(0, left), behavior:'smooth' });
+}
+function setStrip(open){
+  document.body.classList.toggle('stripOpen', open);
+  if(stripBtn) stripBtn.classList.toggle('on', open);
+  if(open){
+    const i = currentPhoto();
+    markThumb(i);
+    setTimeout(() => ensureThumbVisible(i >= 0 ? i : 0), 80);
+  }
+}
+if(stripBtn) stripBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setStrip(!document.body.classList.contains('stripOpen'));
+});
+
+/* ---- 回忆字幕（飞行时随照片淡入） ---- */
+let capIdx = -2;
+function updateCaption(){
+  let i = -1;
+  if(mode === 'fly' && cards.length) i = currentPhoto();
+  if(i === capIdx) return;
+  capIdx = i;
+  const mem = i >= 0 ? MEMORIES[i] : null;
+  if(!(mem && (mem.title || mem.date || mem.desc))){
+    capEl.classList.remove('show');
+    return;
+  }
+  capTitle.textContent = mem.title || '';
+  capDate.textContent  = mem.date  || '';
+  capDesc.textContent  = mem.desc  || '';
+  capEl.classList.remove('show');
+  void capEl.offsetWidth;      // 强制回流，让淡入动画重新播放
+  capEl.classList.add('show');
+}
+
+function applyMemoryToLightbox(i){
+  const mem = MEMORIES[i];
+  lbTitleEl.textContent = (mem && mem.title) ? mem.title : '';
+  lbMetaEl.textContent  = (mem && mem.date)  ? mem.date  : '';
+  lbDescEl.textContent  = (mem && mem.desc)  ? mem.desc  : '';
+}
+
+/* ---- 大图：滚轮 / 双击 / 拖拽 / 双指缩放 ---- */
+let lbScale = 1, lbTx = 0, lbTy = 0;
+
+function applyZoom(){
+  lbImg.style.transform = 'translate3d(' + lbTx.toFixed(1) + 'px,' + lbTy.toFixed(1) + 'px,0) scale(' + lbScale.toFixed(3) + ')';
+  lbImg.classList.toggle('zoomed', lbScale > 1.01);
+}
+function clampPan(){
+  const w = lbImg.clientWidth || 1, h = lbImg.clientHeight || 1;
+  const mx = Math.max(0, (lbScale - 1) * w / 2), my = Math.max(0, (lbScale - 1) * h / 2);
+  lbTx = Math.max(-mx, Math.min(mx, lbTx));
+  lbTy = Math.max(-my, Math.min(my, lbTy));
+}
+function resetZoom(){
+  lbScale = 1; lbTx = 0; lbTy = 0;
+  lbImg.style.transform = '';
+  lbImg.classList.remove('zoomed');
+}
+
+lbEl.addEventListener('wheel', (e) => {
+  if(!lbOpen) return;
+  e.preventDefault();
+  lbScale = Math.min(4, Math.max(1, lbScale * Math.exp(-e.deltaY * 0.0015)));
+  clampPan();
+  applyZoom();
+}, { passive:false });
+
+lbImg.addEventListener('dblclick', (e) => {
+  e.stopPropagation();
+  if(lbScale > 1.01){ resetZoom(); }
+  else { lbScale = 2.4; lbTx = 0; lbTy = 0; clampPan(); applyZoom(); }
+});
+
+const lbPtrs = new Map();
+let lbDrag = null, lbPinch = null;
+
+lbImg.addEventListener('pointerdown', (e) => {
+  if(!lbOpen) return;
+  lbPtrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  try{ lbImg.setPointerCapture(e.pointerId); }catch(err){}
+  lbImg.classList.add('dragging');
+  if(lbPtrs.size === 1){
+    lbDrag = { x:e.clientX, y:e.clientY, ox:lbTx, oy:lbTy };
+  }else if(lbPtrs.size === 2){
+    const p = Array.from(lbPtrs.values());
+    lbPinch = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, s: lbScale };
+    lbDrag = null;
+  }
+});
+
+lbImg.addEventListener('pointermove', (e) => {
+  if(!lbOpen || !lbPtrs.has(e.pointerId)) return;
+  lbPtrs.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  if(lbPtrs.size === 2 && lbPinch){
+    const p = Array.from(lbPtrs.values());
+    const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    lbScale = Math.min(4, Math.max(1, lbPinch.s * (d / lbPinch.d)));
+    clampPan();
+    applyZoom();
+  }else if(lbDrag && lbScale > 1.001){
+    lbTx = lbDrag.ox + (e.clientX - lbDrag.x);
+    lbTy = lbDrag.oy + (e.clientY - lbDrag.y);
+    clampPan();
+    applyZoom();
+  }
+});
+
+function lbPointerEnd(e){
+  lbPtrs.delete(e.pointerId);
+  if(lbPtrs.size < 2) lbPinch = null;
+  if(lbPtrs.size === 0){
+    lbDrag = null;
+    lbImg.classList.remove('dragging');
+  }else if(lbPtrs.size === 1){
+    const p = Array.from(lbPtrs.values())[0];
+    lbDrag = { x:p.x, y:p.y, ox:lbTx, oy:lbTy };
+  }
+}
+lbImg.addEventListener('pointerup', lbPointerEnd);
+lbImg.addEventListener('pointercancel', lbPointerEnd);
+
+/* ---- 悬停照片：轻微放大 + 柔光（复用拾取器） ---- */
+let hoverAt = 0;
+canvas.addEventListener('pointermove', (e) => {
+  if(mode === 'idle' || lbOpen || !cards.length){
+    hoverIdx = -1; canvas.style.cursor = ''; return;
+  }
+  const now = performance.now();
+  if(now - hoverAt < 90) return;
+  hoverAt = now;
+  pickNdc.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+  picker.setFromCamera(pickNdc, camera);
+  const vis = cards.filter(c => c.mesh.visible).map(c => c.mesh);
+  const hit = picker.intersectObjects(vis, false)[0];
+  hoverIdx = (hit && hit.object.userData.idx !== undefined) ? hit.object.userData.idx : -1;
+  canvas.style.cursor = hoverIdx >= 0 ? 'zoom-in' : '';
+});
+canvas.addEventListener('pointerleave', () => { hoverIdx = -1; canvas.style.cursor = ''; });
+
+/* ---- 星光粒子 ---- */
+let fxAlive = 0;
+const FX_MAX = 90;
+
+function spawnFx(o){
+  if(!fxLayer || fxAlive >= FX_MAX) return;
+  const el = document.createElement('i');
+  el.className = 'fx-p' + (o.cls ? ' ' + o.cls : '');
+  const s = o.size || 6;
+  el.style.left = o.x + 'px';
+  el.style.top  = o.y + 'px';
+  if(o.glyph){
+    el.classList.add('fx-glyph');
+    el.textContent = o.glyph;
+    el.style.fontSize = s + 'px';
+    el.style.color = o.color || '#ffa8d4';
+  }else{
+    el.style.width  = s + 'px';
+    el.style.height = s + 'px';
+    if(o.color) el.style.background = 'radial-gradient(circle, ' + o.color + ' 0%, rgba(255,255,255,0) 72%)';
+  }
+  fxLayer.appendChild(el);
+  fxAlive++;
+
+  const from = 'translate(-50%,-50%) scale(' + (o.s0 === undefined ? 1 : o.s0) + ')';
+  const to   = 'translate(calc(-50% + ' + (o.dx || 0) + 'px), calc(-50% + ' + (o.dy || 0) + 'px)) scale(' + (o.s1 === undefined ? 0.2 : o.s1) + ')';
+
+  let anim;
+  try{
+    anim = el.animate(
+      [{ transform: from, opacity: o.o0 === undefined ? 1 : o.o0 },
+       { transform: to, opacity: 0 }],
+      { duration: o.dur || 900, easing: o.ease || 'cubic-bezier(.2,.7,.3,1)', fill:'forwards' }
+    );
+  }catch(err){ el.remove(); fxAlive--; return; }
+
+  let done = false;
+  const kill = () => { if(done) return; done = true; el.remove(); fxAlive--; };
+  anim.onfinish = kill;
+  anim.oncancel = kill;
+}
+
+/* 鼠标 / 手指拖尾 */
+let trailT = 0, trailX = 0, trailY = 0;
+window.addEventListener('pointermove', (e) => {
+  if(lbOpen) return;
+  const now = performance.now();
+  if(now - trailT < 26 || Math.hypot(e.clientX - trailX, e.clientY - trailY) < 16) return;
+  trailT = now; trailX = e.clientX; trailY = e.clientY;
+  spawnFx({
+    cls: Math.random() < 0.5 ? 'fx-star' : 'fx-dot',
+    x: e.clientX, y: e.clientY,
+    size: 5 + Math.random()*7,
+    dx: (Math.random()-0.5)*18, dy: -14 - Math.random()*22,
+    dur: 720 + Math.random()*380, s0: 1, s1: 0.15
+  });
+  if(Math.random() < 0.38){
+    spawnFx({
+      cls:'fx-dot', x: e.clientX + (Math.random()-0.5)*12, y: e.clientY + (Math.random()-0.5)*12,
+      size: 3 + Math.random()*3, dx: (Math.random()-0.5)*10, dy: -8 - Math.random()*14, dur: 620
+    });
+  }
+}, { passive:true });
+
+/* 点照片：星光扩散 */
+function burstSparkle(x, y, n){
+  n = n || 12;
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, r = 34 + Math.random()*76;
+    spawnFx({
+      cls: Math.random() < 0.6 ? 'fx-star' : 'fx-dot',
+      x: x, y: y, size: 4 + Math.random()*6,
+      dx: Math.cos(a)*r, dy: Math.sin(a)*r,
+      dur: 700 + Math.random()*420, s0: 1, s1: 0.12
+    });
+  }
+}
+
+/* 点空白：爱心 / 星星 / 闪光四散 */
+function burstHearts(x, y){
+  const n = 7 + Math.floor(Math.random()*4);
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, r = 30 + Math.random()*70;
+    const kind = Math.random();
+    if(kind < 0.42){
+      spawnFx({ glyph:'♥', x:x, y:y, size: 10 + Math.random()*9,
+        color: Math.random() < 0.5 ? '#ffa8d4' : '#ffd0e8',
+        dx: Math.cos(a)*r, dy: Math.sin(a)*r - 22, dur: 1000 + Math.random()*500, s1: 0.35 });
+    }else if(kind < 0.78){
+      spawnFx({ glyph:'✦', x:x, y:y, size: 10 + Math.random()*8, color:'#ffe7b8',
+        dx: Math.cos(a)*r, dy: Math.sin(a)*r, dur: 850 + Math.random()*400, s1: 0.2 });
+    }else{
+      spawnFx({ cls:'fx-star', x:x, y:y, size: 5 + Math.random()*6,
+        dx: Math.cos(a)*r, dy: Math.sin(a)*r, dur: 800 + Math.random()*400, s1: 0.1 });
+    }
+  }
+}
+
+window.addEventListener('pointerdown', (e) => {
+  if(e.target.closest('.dock, .strip, .lightbox, .music, .replay')) return;
+  burstHearts(e.clientX, e.clientY);
+}, { passive:true });
+
+/* 照片切换时少量漂浮粒子 */
+function driftSparkles(n){
+  n = n || 6;
+  for(let i=0;i<n;i++){
+    spawnFx({
+      cls: Math.random() < 0.7 ? 'fx-star' : 'fx-dot',
+      x: window.innerWidth * (0.12 + Math.random()*0.76),
+      y: window.innerHeight * (0.72 + Math.random()*0.22),
+      size: 4 + Math.random()*5,
+      dx: (Math.random()-0.5)*46, dy: -80 - Math.random()*120,
+      dur: 1500 + Math.random()*900, s0: 0.9, s1: 0.1, o0: 0.9
+    });
+  }
+}
+
+/* 快捷键补充：T 展开 / 收起胶片栏 */
+window.addEventListener('keydown', (e) => {
+  if((e.key === 't' || e.key === 'T') && !e.repeat){
+    setStrip(!document.body.classList.contains('stripOpen'));
+  }
+});
+
+/* 初始同步 */
+markThumb(currentPhoto());
+syncDock();
+updateCaption();
 </script>
 </body>
 </html>
-
